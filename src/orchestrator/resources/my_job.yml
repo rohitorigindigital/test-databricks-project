@@ -1,0 +1,13 @@
+resources:
+  jobs:
+    orchestrator_job:
+      name: orchestrator_job
+      tasks:
+        - task_key: run_task
+          notebook_task:
+            notebook_path: ../notebooks/my_notebook.ipynb
+      trigger:
+        pause_status: UNPAUSED
+        periodic:
+          interval: 1
+          unit: DAYS

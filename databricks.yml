@@ -1,0 +1,10 @@
+bundle:
+  name: orchestrator
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    default: true
+    mode: development

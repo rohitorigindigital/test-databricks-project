@@ -1,0 +1,23 @@
+{
+  "questions": [
+    {
+      "benchmark_question_id": "holdout_revenue_by_month",
+      "assessment": "NEEDS_REVIEW",
+      "error": "The warehouse a22d3d992bdd5df6 was not found."
+    },
+    {
+      "benchmark_question_id": "holdout_avg_order_value_by_product",
+      "assessment": "NEEDS_REVIEW",
+      "error": "The warehouse a22d3d992bdd5df6 was not found."
+    }
+  ],
+  "metrics": {
+    "num_questions": 2,
+    "num_correct": 0,
+    "num_needs_review": 2,
+    "num_wrong": 0,
+    "pass_rate": 0.0,
+    "duration_s": 0.64,
+    "avg_time_per_question_s": 0.32
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "questions": [
+    {
+      "benchmark_question_id": "holdout_revenue_by_month",
+      "assessment": "BAD",
+      "genie_sql": "SELECT DATE_TRUNC('month', `order_date`) AS month, SUM(`total_amount`) AS total_revenue\nFROM `test_catalog`.`dev`.`sample_orders`\nWHERE `order_date` IS NOT NULL AND `total_amount` IS NOT NULL\nGROUP BY DATE_TRUNC('month', `order_date`)\nORDER BY month ASC",
+      "elapsed_s": 20.59
+    },
+    {
+      "benchmark_question_id": "holdout_avg_order_value_by_product",
+      "assessment": "BAD",
+      "genie_sql": "SELECT `product`, AVG(`total_amount`) AS avg_order_value, COUNT(`order_id`) AS num_orders FROM `test_catalog`.`dev`.`sample_orders` WHERE `product` IS NOT NULL GROUP BY `product` ORDER BY avg_order_value DESC",
+      "elapsed_s": 20.7
+    }
+  ],
+  "metrics": {
+    "num_questions": 2,
+    "num_correct": 0,
+    "num_needs_review": 0,
+    "num_wrong": 2,
+    "pass_rate": 0.0,
+    "duration_s": 41.29,
+    "avg_time_per_question_s": 20.64
+  }
+}

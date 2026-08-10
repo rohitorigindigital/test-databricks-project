@@ -1,0 +1,19 @@
+[project]
+name = "insights-copilot"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Rohit Kumar", email = "rkumar1@origindigital.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "databricks-sdk>=0.125.0",
+    "pyyaml>=6.0.3",
+]
+
+[project.scripts]
+insights-copilot = "insights_copilot:main"
+
+[build-system]
+requires = ["uv_build>=0.12.2,<0.13.0"]
+build-backend = "uv_build"

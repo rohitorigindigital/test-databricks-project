@@ -1,0 +1,99 @@
+title: Sales Orders Insights - Challenger
+description: Challenger sales orders space. Instructions and examples tested against
+  baseline.
+config_version: 1.0.0
+warehouse_id: 395a2a73d5cd0721
+serialized_space:
+  config:
+    sample_questions:
+    - id: c1000000000000000000000000000001
+      question:
+      - What is the total revenue by region?
+    - id: c1000000000000000000000000000002
+      question:
+      - Which product sells the most units?
+    - id: c1000000000000000000000000000003
+      question:
+      - Show me total revenue by month
+    - id: c1000000000000000000000000000004
+      question:
+      - What is the average order value in the North region?
+  data_sources:
+    tables:
+    - identifier: test_catalog.dev.sample_orders
+  instructions:
+    text_instructions:
+    - id: 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d
+      content:
+      - "total_amount is the authoritative revenue column \xE2\u20AC\u201D always\
+        \ use SUM(total_amount) for any revenue question, never derive revenue by\
+        \ multiplying quantity and unit_price manually, since total_amount is already\
+        \ precomputed and validated."
+      - "region and product are exact categorical string values \xE2\u20AC\u201D always\
+        \ filter using =, never LIKE or ILIKE. Valid regions are North, South, East,\
+        \ West. Valid products are Widget, Gadget, Gizmo, Doohickey."
+      - order_date is stored as a date string (YYYY-MM-DD). For monthly trend questions,
+        use DATE_TRUNC('month', order_date). For year filters, use order_date >= 'YYYY-01-01'
+        AND order_date < 'YYYY+1-01-01', not BETWEEN.
+      - "average order value means AVG(total_amount), not SUM(total_amount)/COUNT(DISTINCT\
+        \ order_id) \xE2\u20AC\u201D each row already represents one order, so a plain\
+        \ AVG is correct and does not require deduplication."
+    example_question_sqls:
+    - id: a1000000000000000000000000000001
+      question:
+      - What is the total revenue by region?
+      sql:
+      - SELECT region, SUM(total_amount) AS total_revenue FROM test_catalog.dev.sample_orders
+        GROUP BY region ORDER BY total_revenue DESC
+      usage_guidance:
+      - Always use SUM(total_amount) for revenue aggregation, grouped by the requested
+        dimension. Order results descending by the metric unless the question specifies
+        otherwise.
+    - id: a1000000000000000000000000000002
+      question:
+      - Which product sells the most units?
+      sql:
+      - SELECT product, SUM(quantity) AS total_units FROM test_catalog.dev.sample_orders
+        GROUP BY product ORDER BY total_units DESC LIMIT 1
+      usage_guidance:
+      - "'Most units' means SUM(quantity), not COUNT(*) \xE2\u20AC\u201D a single\
+        \ order can contain many units. Use LIMIT 1 for a single top answer; omit\
+        \ LIMIT if the question asks for a full ranking."
+    - id: a1000000000000000000000000000003
+      question:
+      - Show me total revenue by month
+      sql:
+      - SELECT DATE_TRUNC('month', order_date) AS month, SUM(total_amount) AS total_revenue
+        FROM test_catalog.dev.sample_orders GROUP BY DATE_TRUNC('month', order_date)
+        ORDER BY month
+      usage_guidance:
+      - "Use DATE_TRUNC('month', order_date) for monthly grouping \xE2\u20AC\u201D\
+        \ never extract year and month as separate columns and group by both, since\
+        \ that duplicates the trunc logic and can produce inconsistent ordering."
+    - id: a1000000000000000000000000000004
+      question:
+      - What is the average order value in the North region?
+      sql:
+      - SELECT AVG(total_amount) AS avg_order_value FROM test_catalog.dev.sample_orders
+        WHERE region = 'North'
+      usage_guidance:
+      - "Average order value is a plain AVG(total_amount) filtered to the requested\
+        \ region \xE2\u20AC\u201D do not group by any other dimension unless explicitly\
+        \ asked."
+    join_specs: null
+    sql_snippets:
+      measures:
+      - id: b1000000000000000000000000000001
+        display_name: Average Order Value
+        sql:
+        - SUM(test_catalog.dev.sample_orders.total_amount) / NULLIF(COUNT(test_catalog.dev.sample_orders.order_id),
+          0)
+      - id: b1000000000000000000000000000002
+        display_name: Total Revenue
+        sql:
+        - SUM(test_catalog.dev.sample_orders.total_amount)
+      - id: b1000000000000000000000000000003
+        display_name: Total Units Sold
+        sql:
+        - SUM(test_catalog.dev.sample_orders.quantity)
+space_id: 01f194b21567150a98228e7f2a0fba5b

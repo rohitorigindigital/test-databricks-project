@@ -1,0 +1,77 @@
+version: "1.0.0"
+
+benchmark_questions:
+  - id: revenue_by_region_basic
+    question: "[lookup][simple][training_set] What is the total revenue by region?"
+    score_reasons_targeted:
+      - LLM_JUDGE_MISSING_OR_INCORRECT_AGGREGATION
+    category: lookup
+    difficulty: simple
+    expected_sql: |
+      SELECT region, SUM(total_amount) AS total_revenue
+      FROM test_catalog.dev.sample_orders
+      GROUP BY region
+      ORDER BY total_revenue DESC
+
+  - id: top_product_by_units
+    question: "[lookup][simple][training_set] Which product sells the most units?"
+    score_reasons_targeted:
+      - LLM_JUDGE_INCORRECT_METRIC_CALCULATION
+    category: lookup
+    difficulty: simple
+    notes: |
+      Must use SUM(quantity), not COUNT(*) — a single order can contain many units.
+    expected_sql: |
+      SELECT product, SUM(quantity) AS total_units
+      FROM test_catalog.dev.sample_orders
+      GROUP BY product
+      ORDER BY total_units DESC
+      LIMIT 1
+
+  - id: avg_order_value_north
+    question: "[business_logic][medium][training_set] What is the average order value in the North region?"
+    score_reasons_targeted:
+      - LLM_JUDGE_SEMANTIC_ERROR
+    category: business_logic
+    difficulty: medium
+    notes: |
+      average order value means AVG(total_amount), not SUM/COUNT(DISTINCT order_id) —
+      each row already represents one order.
+    expected_sql: |
+      SELECT AVG(total_amount) AS avg_order_value
+      FROM test_catalog.dev.sample_orders
+      WHERE region = 'North'
+
+  - id: holdout_revenue_by_month
+    question: "[time_filter][medium][holdout_set] Show me total revenue by month"
+    is_holdout: true
+    score_reasons_targeted:
+      - LLM_JUDGE_MISSING_OR_INCORRECT_AGGREGATION
+    category: time_filter
+    difficulty: medium
+    notes: |
+      Hold-out benchmark: not directly given as an example SQL in the space instructions.
+      Must use DATE_TRUNC('month', order_date), not separate year/month columns.
+    expected_sql: |
+      SELECT DATE_TRUNC('month', order_date) AS month, SUM(total_amount) AS total_revenue
+      FROM test_catalog.dev.sample_orders
+      GROUP BY DATE_TRUNC('month', order_date)
+      ORDER BY month
+
+  - id: holdout_avg_order_value_by_product
+    question: "[business_logic][hard][holdout_set] What is the average order value for each product, and how many orders does each have?"
+    is_holdout: true
+    score_reasons_targeted:
+      - LLM_JUDGE_MISSING_OR_INCORRECT_AGGREGATION
+    category: business_logic
+    difficulty: hard
+    notes: |
+      Hold-out: tests whether Genie generalizes AVG(total_amount) pattern to a new
+      grouping dimension not shown in any example question.
+    expected_sql: |
+      SELECT product,
+             AVG(total_amount) AS avg_order_value,
+             COUNT(*) AS order_count
+      FROM test_catalog.dev.sample_orders
+      GROUP BY product
+      ORDER BY avg_order_value DESC

@@ -1,0 +1,18 @@
+title: Sales Orders Insights - Baseline
+description: "Baseline Genie space for test_catalog sample orders. Empty instructions\
+  \ \xE2\u20AC\u201D used to establish the v1.0.0 benchmark floor."
+config_version: 1.0.0
+warehouse_id: 395a2a73d5cd0721
+serialized_space:
+  config:
+    sample_questions: null
+  data_sources:
+    tables:
+    - identifier: test_catalog.dev.sample_orders
+  instructions:
+    text_instructions: null
+    example_question_sqls: null
+    join_specs: null
+    sql_snippets:
+      measures: null
+space_id: 01f194ad359b1a6ab24f96d7364c964b

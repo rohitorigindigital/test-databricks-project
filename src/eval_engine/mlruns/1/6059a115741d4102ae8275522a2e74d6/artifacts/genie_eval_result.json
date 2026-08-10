@@ -1,0 +1,28 @@
+{
+  "questions": [
+    {
+      "benchmark_question_id": "revenue_by_region_basic",
+      "assessment": "NEEDS_REVIEW",
+      "error": "The warehouse a22d3d992bdd5df6 was not found."
+    },
+    {
+      "benchmark_question_id": "top_product_by_units",
+      "assessment": "NEEDS_REVIEW",
+      "error": "The warehouse a22d3d992bdd5df6 was not found."
+    },
+    {
+      "benchmark_question_id": "avg_order_value_north",
+      "assessment": "NEEDS_REVIEW",
+      "error": "The warehouse a22d3d992bdd5df6 was not found."
+    }
+  ],
+  "metrics": {
+    "num_questions": 3,
+    "num_correct": 0,
+    "num_needs_review": 3,
+    "num_wrong": 0,
+    "pass_rate": 0.0,
+    "duration_s": 0.95,
+    "avg_time_per_question_s": 0.32
+  }
+}

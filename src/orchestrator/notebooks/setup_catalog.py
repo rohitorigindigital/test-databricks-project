@@ -55,3 +55,16 @@ else:
     else:
         df.write.saveAsTable(target_table)
         print(f"Created '{target_table}' and loaded {df.count()} rows")
+
+# COMMAND ----------
+# --- Step 4: create volume for benchmarks (idempotent) ---
+VOLUME_NAME = "shared_files"
+volume_full_name = f"{CATALOG}.{target_schema}.{VOLUME_NAME}"
+
+existing_volumes = [row.volume_name for row in spark.sql(f"SHOW VOLUMES IN {CATALOG}.{target_schema}").collect()]
+
+if VOLUME_NAME not in existing_volumes:
+    spark.sql(f"CREATE VOLUME {volume_full_name}")
+    print(f"Created volume '{volume_full_name}'")
+else:
+    print(f"Volume '{volume_full_name}' already exists — leaving untouched")

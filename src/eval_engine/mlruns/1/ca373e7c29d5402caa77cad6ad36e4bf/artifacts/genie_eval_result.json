@@ -1,0 +1,31 @@
+{
+  "questions": [
+    {
+      "benchmark_question_id": "revenue_by_region_basic",
+      "assessment": "BAD",
+      "genie_sql": "SELECT `region`, SUM(`total_amount`) AS total_revenue FROM `test_catalog`.`dev`.`sample_orders` WHERE `region` IS NOT NULL AND `total_amount` IS NOT NULL GROUP BY `region` ORDER BY total_revenue DESC",
+      "elapsed_s": 21.94
+    },
+    {
+      "benchmark_question_id": "top_product_by_units",
+      "assessment": "BAD",
+      "genie_sql": "SELECT `product`, SUM(`quantity`) AS total_units\nFROM `test_catalog`.`dev`.`sample_orders`\nWHERE `product` IS NOT NULL\nGROUP BY `product`\nORDER BY total_units DESC\nLIMIT 1",
+      "elapsed_s": 15.51
+    },
+    {
+      "benchmark_question_id": "avg_order_value_north",
+      "assessment": "BAD",
+      "genie_sql": "SELECT AVG(`total_amount`) AS avg_order_value FROM `test_catalog`.`dev`.`sample_orders` WHERE `region` = 'North'",
+      "elapsed_s": 15.76
+    }
+  ],
+  "metrics": {
+    "num_questions": 3,
+    "num_correct": 0,
+    "num_needs_review": 0,
+    "num_wrong": 3,
+    "pass_rate": 0.0,
+    "duration_s": 53.21,
+    "avg_time_per_question_s": 17.74
+  }
+}

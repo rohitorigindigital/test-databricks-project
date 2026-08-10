@@ -1,0 +1,23 @@
+{
+  "questions": [
+    {
+      "benchmark_question_id": "holdout_revenue_by_month",
+      "assessment": "NEEDS_REVIEW",
+      "error": "Query failed: StatementStatus(error=None, sql_state=None, state=<StatementState.SUCCEEDED: 'SUCCEEDED'>)"
+    },
+    {
+      "benchmark_question_id": "holdout_avg_order_value_by_product",
+      "assessment": "NEEDS_REVIEW",
+      "error": "Query failed: StatementStatus(error=None, sql_state=None, state=<StatementState.SUCCEEDED: 'SUCCEEDED'>)"
+    }
+  ],
+  "metrics": {
+    "num_questions": 2,
+    "num_correct": 0,
+    "num_needs_review": 2,
+    "num_wrong": 0,
+    "pass_rate": 0.0,
+    "duration_s": 3.01,
+    "avg_time_per_question_s": 1.5
+  }
+}

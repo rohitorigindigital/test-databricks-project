@@ -8,3 +8,8 @@ targets:
   dev:
     default: true
     mode: development
+
+  new-workspace:
+    mode: development
+    workspace:
+      profile: test-profile

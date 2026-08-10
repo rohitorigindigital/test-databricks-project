@@ -3,9 +3,18 @@ resources:
     orchestrator_job:
       name: orchestrator_job
       tasks:
-        - task_key: run_task
+        - task_key: setup_catalog
           notebook_task:
-            notebook_path: ../notebooks/my_notebook.ipynb
+            notebook_path: ../notebooks/setup_catalog.py
+            base_parameters:
+              target_schema: "dev"
+
+        - task_key: run_task
+          depends_on:
+            - task_key: setup_catalog
+          notebook_task:
+            notebook_path: ../notebooks/my_notebook.py
+
       trigger:
         pause_status: UNPAUSED
         periodic:

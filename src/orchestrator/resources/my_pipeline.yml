@@ -1,0 +1,10 @@
+resources:
+  pipelines:
+    orchestrator_pipeline:
+      name: orchestrator_pipeline
+      serverless: true
+      catalog: workspace
+      target: orchestrator
+      libraries:
+        - notebook:
+            path: ../notebooks/my_pipeline.py
